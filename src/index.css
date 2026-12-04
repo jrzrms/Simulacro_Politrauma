@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bc-accent: #2EA1B1;
+    --bc-accent-dark: #238391;
+    --bc-ink: #10292F;
+    --bc-muted: #4A6168;
+    --bc-line: #D3E2E5;
+    --bc-paper: #F4F8F9;
+    --bc-surface: #FFFFFF;
+    --bc-alert: #C53030;
+    --bc-alert-bg: #FEF2F2;
+    --bc-ok: #157F5C;
+    --bc-ok-bg: #ECFDF5;
+    --bc-warn: #B45309;
+    --bc-warn-bg: #FFFBEB;
+  }
+
+  html {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    background-color: var(--bc-paper);
+    color: var(--bc-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--bc-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brushed stainless-steel surgical tray surface */
+.surgical-tray-surface {
+  background: linear-gradient(145deg, #E8EFF1 0%, #F7FAFB 48%, #DFEAED 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(16, 41, 47, 0.12),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.85);
+}
+
+/* Monitor sweep subtle scanline */
+.monitor-bezel {
+  background: linear-gradient(180deg, #0D2026 0%, #10292F 100%);
+}
+
+@keyframes vial-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-vial-drop {
+  animation: vial-drop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes monitor-flash {
+  0% {
+    transform: scale(1.06);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-monitor-flash {
+  animation: monitor-flash 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes radio-led-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-radio-led {
+  animation: radio-led-blink 0.85s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vial-drop,
+  .animate-monitor-flash,
+  .animate-radio-led {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

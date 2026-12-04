@@ -1,0 +1,6 @@
+{
+  "name": "Prealerta · Código Politrauma (Box Cero)",
+  "description": "Simulación clínica de Farmacia Hospitalaria para residentes del Hospital de la Santa Creu i Sant Pau: prealerta del SEM por radio, preparación de bandeja de medicación y toma de decisiones en el box de críticos.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
